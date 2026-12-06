@@ -27,7 +27,7 @@
     *, ::before, ::after {
       font-family: 'Iansui', ui-sans-serif, system-ui, sans-serif !important;
     }
-    html, body, input, select, textarea, button {
+    html, body {
       background-color: #020617;
       color: #f8fafc;
       font-family: 'Iansui', ui-sans-serif, system-ui, sans-serif !important;
@@ -35,6 +35,9 @@
       padding-left: env(safe-area-inset-left);
       padding-right: env(safe-area-inset-right);
       padding-bottom: env(safe-area-inset-bottom);
+    }
+    input, select, textarea, button {
+      font-family: 'Iansui', ui-sans-serif, system-ui, sans-serif !important;
     }
     body {
       background-image: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgdmlld0JveD0iMCAwIDEyMCAxMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGcgc3Ryb2tlPSIjMzM0MTU1IiBzdHJva2Utd2lkdGg9IjEuNSIgZmlsbD0ibm9uZSIgb3BhY2l0eT0iMC4yNSI+PGxpbmUgeDE9IjAiIHkxPSI2MCIgeDI9IjEyMCIgeTI9IjYwIiAvPjxyZWN0IHg9IjIwIiB5PSIzMCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjMwIiAvPjxyZWN0IHg9IjMyIiB5PSIyMCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjQwIiAvPjxwYXRoIGQ9Ik00Niw2MCBMNTYsMjUgTDY2LDI4IEw1Niw2MCBaIiAvPjxwYXRoIGQ9Ik04MCw0NSBMMTEwLDE1IiAvPjxjaXJjbGUgY3g9IjExMCIgY3k9IjE1IiByPSIyIiBmaWxsPSIjMzM0MTU1IiAvPjxwYXRoIGQ9Ik05NSwyNSBMOTksMjEgTTEwMCwzMiBMMTA0LDI4IE0xMDUsMTAgTTEwMSwxNCIgLz48cGF0aCBkPSJNMzAsOTAgTDMzLDk2IEw0MCw5NiBMMzQsMTAwIEwzNywxMDYgTDMwLDEwMiBMMjMsMTA2IEwyNiwxMDAgTDIwLDk2IEwyNyw5NiBaIiBmaWxsPSIjMzM0MTU1IiAvPjwvZz48L3N2Zz4=");
@@ -274,11 +277,7 @@
       holidays: JSON.parse(localStorage.getItem("mock_holidays") || "null") || [
         { id: "h1", date: "2026-09-28", name: "教師節放假" },
         { id: "h2", date: "2026-10-10", name: "國慶日" }
-      ],
-      auditStartDate: "2026-09-17",
-      auditEndDate: "2026-09-23",
-      auditFilter: "all",
-      auditFeedback: null
+      ]
     };
 
     function saveState() {
@@ -984,7 +983,7 @@
                           <span class="text-xs font-black text-indigo-200 bg-indigo-900/50 px-2.5 py-1.5 rounded-md border border-indigo-700/50 whitespace-nowrap shadow-inner">
                             看了 ${dur} 分
                           </span>
-                          ${dur >= 30 ? `
+                          ${(r.rewarded || dur >= 30) ? `
                             <span class="text-xs font-black text-amber-400 bg-amber-900/40 px-2.5 py-1 rounded-md border border-amber-700/50 whitespace-nowrap shadow-inner flex items-center">
                               ✨ +10 魔力
                             </span>

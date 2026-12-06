@@ -32,8 +32,7 @@ import {
   deleteStudent,
   addHoliday,
   deleteHoliday,
-  resetAllData,
-  batchAuditAndRewardRecords
+  resetAllData
 } from "./services/libraryService";
 
 export default function App() {
@@ -298,17 +297,6 @@ export default function App() {
       console.error("移除放假日失敗:", err);
       alert("移除放假日失敗。");
     }
-  };
-
-  // 9/17~9/23 借閱時長審計與補發魔力點數
-  const handleAuditAndRewardRecords = async (options) => {
-    return await batchAuditAndRewardRecords({
-      records,
-      students,
-      books,
-      holidays,
-      ...options
-    });
   };
 
   // 學期重置禁忌魔法

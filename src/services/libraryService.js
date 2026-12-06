@@ -21,7 +21,7 @@ import {
 } from "../constants/seedData";
 import { BOOK_COVERS } from "../constants/bookCovers";
 import { WIZARD_AVATARS } from "../constants/avatars";
-import { getCurrentDateTimeString, calculateDurationMinutes, calculateValidReadingMinutes } from "../utils/dateUtils";
+import { getCurrentDateTimeString, parseDateTime, calculateValidReadingMinutes } from "../utils/dateUtils";
 import { formatBookTitle } from "../utils/textUtils";
 
 const APP_KEY = "class-library";
@@ -127,7 +127,7 @@ export function subscribeRecords(onUpdate, onError) {
     (snapshot) => {
       const list = snapshot.docs
         .map(d => d.data())
-        .sort((a, b) => new Date(b.borrowDate) - new Date(a.borrowDate));
+        .sort((a, b) => (parseDateTime(b.borrowDate)?.getTime() || 0) - (parseDateTime(a.borrowDate)?.getTime() || 0));
       onUpdate(list);
     },
     onError
